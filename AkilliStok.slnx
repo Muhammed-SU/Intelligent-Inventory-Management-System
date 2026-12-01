@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AkilliStok.Api/AkilliStok.Api.csproj" />
+    <Project Path="src/AkilliStok.Application/AkilliStok.Application.csproj" />
+    <Project Path="src/AkilliStok.Domain/AkilliStok.Domain.csproj" />
+    <Project Path="src/AkilliStok.Infrastructure/AkilliStok.Infrastructure.csproj" />
+  </Folder>
+</Solution>
