@@ -1,4 +1,7 @@
-﻿using AkilliStok.Infrastructure.Persistence;
+﻿using AkilliStok.Application.Common.Interfaces;
+using AkilliStok.Application.Features.Products;
+using AkilliStok.Infrastructure.Persistence.Repositories;
+using AkilliStok.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,6 +16,9 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found.");
 
         services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
+
+        services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<IUnitOfWork>(serviceProvider => serviceProvider.GetRequiredService<AppDbContext>());
 
         return services;
     }
