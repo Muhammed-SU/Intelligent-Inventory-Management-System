@@ -34,7 +34,8 @@ namespace AkilliStok.Application.Features.Products
                 request.Name,
                 request.Description,
                 request.CostPrice,
-                request.SalePrice);
+                request.SalePrice,
+                request.CategoryId);
 
             if (await _productRepository.SkuExistsAsync(product.Sku, cancellationToken))
             {
@@ -55,7 +56,8 @@ namespace AkilliStok.Application.Features.Products
             product.CostPrice,
             product.SalePrice,
             product.IsActive,
-            product.CreatedAt);
+            product.CreatedAt,
+            product.CategoryId);
     }
 
 

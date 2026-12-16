@@ -21,5 +21,7 @@ namespace AkilliStok.Application.Features.Products
 
         [Range(0.0, 1_000_000_000.0)]
         public decimal SalePrice { get; init; }
+
+        public Guid CategoryId { get; init; }
     }
 }
