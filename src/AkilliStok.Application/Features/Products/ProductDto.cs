@@ -9,5 +9,6 @@
     decimal SalePrice,
     bool IsActive,
     DateTime CreatedAt,
-    Guid CategoryId);
+    Guid CategoryId,
+    string CategoryName);
 }

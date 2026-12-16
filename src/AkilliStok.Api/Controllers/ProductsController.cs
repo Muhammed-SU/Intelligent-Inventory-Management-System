@@ -41,5 +41,9 @@ public class ProductsController : ControllerBase
         {
             return Problem(statusCode: StatusCodes.Status409Conflict, title: "Duplicate SKU", detail: ex.Message);
         }
+        catch (InvalidRequestException ex)
+        {
+            return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Invalid request", detail: ex.Message);
+        }
     }
 }

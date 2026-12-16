@@ -19,12 +19,14 @@ namespace AkilliStok.Infrastructure.Persistence.Repositories
         public Task<List<Product>> GetAllAsync(CancellationToken cancellationToken) =>
             _context.Products
                 .AsNoTracking()
+                .Include(p => p.Category)
                 .OrderBy(p => p.Name)
                 .ToListAsync(cancellationToken);
 
         public Task<Product?> GetByIdAsync(Guid id, CancellationToken cancellationToken) =>
             _context.Products
                 .AsNoTracking()
+                .Include(p => p.Category)
                 .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
 
         public Task<bool> SkuExistsAsync(string sku, CancellationToken cancellationToken) =>
