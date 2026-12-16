@@ -11,6 +11,7 @@ public class AppDbContext : DbContext, IUnitOfWork
     }
 
     public DbSet<Product> Products => Set<Product>();
+    public DbSet<Category> Categories => Set<Category>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
