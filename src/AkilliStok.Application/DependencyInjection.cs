@@ -5,6 +5,7 @@ using AkilliStok.Application.Features.Products;
 using Microsoft.Extensions.DependencyInjection;
 using AkilliStok.Application.Features.Categories;
 using AkilliStok.Application.Features.Suppliers;
+using AkilliStok.Application.Features.ProductSuppliers;
 
 namespace AkilliStok.Application
 {
@@ -15,6 +16,7 @@ namespace AkilliStok.Application
             services.AddScoped<ProductService>();
             services.AddScoped<CategoryService>();
             services.AddScoped<SupplierService>();
+            services.AddScoped<ProductSupplierService>();
             return services;
         }
     }
