@@ -1,5 +1,4 @@
-﻿using AkilliStok.Application.Common.Exceptions;
-using AkilliStok.Application.Features.Warehouses;
+﻿using AkilliStok.Application.Features.Warehouses;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AkilliStok.Api.Controllers;
@@ -32,14 +31,7 @@ public class WarehousesController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<WarehouseDto>> Create(CreateWarehouseRequest request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var warehouse = await _warehouseService.CreateAsync(request, cancellationToken);
-            return CreatedAtAction(nameof(GetById), new { id = warehouse.Id }, warehouse);
-        }
-        catch (ConflictException ex)
-        {
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: "Duplicate warehouse code", detail: ex.Message);
-        }
+        var warehouse = await _warehouseService.CreateAsync(request, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = warehouse.Id }, warehouse);
     }
 }

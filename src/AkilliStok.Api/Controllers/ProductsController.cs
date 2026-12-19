@@ -1,5 +1,4 @@
-﻿using AkilliStok.Application.Common.Exceptions;
-using AkilliStok.Application.Features.Products;
+﻿using AkilliStok.Application.Features.Products;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AkilliStok.Api.Controllers;
@@ -32,18 +31,7 @@ public class ProductsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<ProductDto>> Create(CreateProductRequest request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var product = await _productService.CreateAsync(request, cancellationToken);
-            return CreatedAtAction(nameof(GetById), new { id = product.Id }, product);
-        }
-        catch (ConflictException ex)
-        {
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: "Duplicate SKU", detail: ex.Message);
-        }
-        catch (InvalidRequestException ex)
-        {
-            return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Invalid request", detail: ex.Message);
-        }
+        var product = await _productService.CreateAsync(request, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = product.Id }, product);
     }
 }

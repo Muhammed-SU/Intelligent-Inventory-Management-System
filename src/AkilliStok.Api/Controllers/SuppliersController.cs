@@ -1,5 +1,4 @@
-﻿using AkilliStok.Application.Common.Exceptions;
-using AkilliStok.Application.Features.Suppliers;
+﻿using AkilliStok.Application.Features.Suppliers;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AkilliStok.Api.Controllers;
@@ -32,14 +31,7 @@ public class SuppliersController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<SupplierDto>> Create(CreateSupplierRequest request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var supplier = await _supplierService.CreateAsync(request, cancellationToken);
-            return CreatedAtAction(nameof(GetById), new { id = supplier.Id }, supplier);
-        }
-        catch (ConflictException ex)
-        {
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: "Duplicate tax number", detail: ex.Message);
-        }
+        var supplier = await _supplierService.CreateAsync(request, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = supplier.Id }, supplier);
     }
 }

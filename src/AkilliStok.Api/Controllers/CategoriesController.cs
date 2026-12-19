@@ -1,5 +1,4 @@
-﻿using AkilliStok.Application.Common.Exceptions;
-using AkilliStok.Application.Features.Categories;
+﻿using AkilliStok.Application.Features.Categories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AkilliStok.Api.Controllers;
@@ -32,14 +31,7 @@ public class CategoriesController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<CategoryDto>> Create(CreateCategoryRequest request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var category = await _categoryService.CreateAsync(request, cancellationToken);
-            return CreatedAtAction(nameof(GetById), new { id = category.Id }, category);
-        }
-        catch (ConflictException ex)
-        {
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: "Duplicate category", detail: ex.Message);
-        }
+        var category = await _categoryService.CreateAsync(request, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = category.Id }, category);
     }
 }

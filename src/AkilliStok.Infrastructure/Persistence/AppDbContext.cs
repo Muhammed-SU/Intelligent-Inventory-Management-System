@@ -1,6 +1,8 @@
-﻿using AkilliStok.Application.Common.Interfaces;
+﻿using AkilliStok.Application.Common.Exceptions;
+using AkilliStok.Application.Common.Interfaces;
 using AkilliStok.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace AkilliStok.Infrastructure.Persistence;
 
@@ -13,8 +15,20 @@ public class AppDbContext : DbContext, IUnitOfWork
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Supplier> Suppliers => Set<Supplier>();
-    public DbSet<Warehouse> Warehouses => Set<Warehouse>();
     public DbSet<ProductSupplier> ProductSuppliers => Set<ProductSupplier>();
+    public DbSet<Warehouse> Warehouses => Set<Warehouse>();
+
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            return await base.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        {
+            throw new ConflictException("A record with the same unique value already exists.");
+        }
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
