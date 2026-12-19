@@ -45,7 +45,7 @@ public class InventoryItem : BaseEntity
             throw new DomainException($"'{type}' cannot be used to add stock.");
         }
 
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
+        ValidateQuantity(quantity);
 
         QuantityOnHand += quantity;
         UpdatedAt = DateTime.UtcNow;
@@ -60,7 +60,7 @@ public class InventoryItem : BaseEntity
             throw new DomainException($"'{type}' cannot be used to remove stock.");
         }
 
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
+        ValidateQuantity(quantity);
 
         if (quantity > QuantityOnHand)
         {
@@ -72,5 +72,18 @@ public class InventoryItem : BaseEntity
         UpdatedAt = DateTime.UtcNow;
 
         return new StockMovement(ProductId, WarehouseId, type, -quantity, QuantityOnHand, note);
+    }
+
+    private static void ValidateQuantity(decimal quantity)
+    {
+        if (quantity <= 0)
+        {
+            throw new DomainException("Quantity must be greater than zero.");
+        }
+
+        if (decimal.Round(quantity, 3) != quantity)
+        {
+            throw new DomainException("Quantity can have at most 3 decimal places.");
+        }
     }
 }

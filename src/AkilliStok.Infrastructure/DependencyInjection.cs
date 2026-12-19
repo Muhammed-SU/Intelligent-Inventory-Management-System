@@ -1,4 +1,5 @@
-﻿using AkilliStok.Application.Common.Interfaces;
+﻿using AkilliStok.Application.Features.Inventory;
+using AkilliStok.Application.Common.Interfaces;
 using AkilliStok.Application.Features.Categories;
 using AkilliStok.Application.Features.Products;
 using AkilliStok.Infrastructure.Persistence;
@@ -26,6 +27,7 @@ public static class DependencyInjection
         services.AddScoped<ISupplierRepository, SupplierRepository>();
         services.AddScoped<IProductSupplierRepository, ProductSupplierRepository>();
         services.AddScoped<IWarehouseRepository, WarehouseRepository>();
+        services.AddScoped<IInventoryRepository, InventoryRepository>();
         services.AddScoped<IUnitOfWork>(serviceProvider => serviceProvider.GetRequiredService<AppDbContext>());
         
 

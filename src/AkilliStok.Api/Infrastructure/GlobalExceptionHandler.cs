@@ -1,4 +1,5 @@
-﻿using AkilliStok.Application.Common.Exceptions;
+﻿using AkilliStok.Domain.Exceptions;
+using AkilliStok.Application.Common.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
@@ -25,6 +26,7 @@ public class GlobalExceptionHandler : IExceptionHandler
             NotFoundException => (StatusCodes.Status404NotFound, "Resource not found"),
             InvalidRequestException => (StatusCodes.Status400BadRequest, "Invalid request"),
             ConflictException => (StatusCodes.Status409Conflict, "Conflict"),
+            DomainException => (StatusCodes.Status400BadRequest, "Business rule violation"),
             _ => (StatusCodes.Status500InternalServerError, "An unexpected error occurred")
         };
 
