@@ -1,4 +1,5 @@
-﻿using AkilliStok.Application.Features.Inventory;
+﻿using AkilliStok.Application.Common.Models;
+using AkilliStok.Application.Features.Inventory;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AkilliStok.Api.Controllers;
@@ -8,10 +9,30 @@ namespace AkilliStok.Api.Controllers;
 public class InventoryController : ControllerBase
 {
     private readonly InventoryService _inventoryService;
+    private readonly IInventoryQueries _inventoryQueries;
 
-    public InventoryController(InventoryService inventoryService)
+    public InventoryController(InventoryService inventoryService, IInventoryQueries inventoryQueries)
     {
         _inventoryService = inventoryService;
+        _inventoryQueries = inventoryQueries;
+    }
+
+    [HttpGet("stock")]
+    public async Task<ActionResult<List<StockLevelDto>>> GetStockLevels(
+        [FromQuery] StockLevelQuery query,
+        CancellationToken cancellationToken)
+    {
+        var stockLevels = await _inventoryQueries.GetStockLevelsAsync(query, cancellationToken);
+        return Ok(stockLevels);
+    }
+
+    [HttpGet("movements")]
+    public async Task<ActionResult<PagedResult<StockMovementHistoryDto>>> GetMovements(
+        [FromQuery] MovementHistoryQuery query,
+        CancellationToken cancellationToken)
+    {
+        var movements = await _inventoryQueries.GetMovementHistoryAsync(query, cancellationToken);
+        return Ok(movements);
     }
 
     [HttpPost("receipts")]
