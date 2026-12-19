@@ -17,6 +17,8 @@ public class AppDbContext : DbContext, IUnitOfWork
     public DbSet<Supplier> Suppliers => Set<Supplier>();
     public DbSet<ProductSupplier> ProductSuppliers => Set<ProductSupplier>();
     public DbSet<Warehouse> Warehouses => Set<Warehouse>();
+    public DbSet<InventoryItem> InventoryItems => Set<InventoryItem>();
+    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
