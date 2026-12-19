@@ -27,4 +27,11 @@ public class InventoryController : ControllerBase
         var movement = await _inventoryService.AdjustAsync(request, cancellationToken);
         return StatusCode(StatusCodes.Status201Created, movement);
     }
+
+    [HttpPost("transfers")]
+    public async Task<ActionResult<TransferResultDto>> Transfer(TransferStockRequest request, CancellationToken cancellationToken)
+    {
+        var result = await _inventoryService.TransferAsync(request, cancellationToken);
+        return StatusCode(StatusCodes.Status201Created, result);
+    }
 }

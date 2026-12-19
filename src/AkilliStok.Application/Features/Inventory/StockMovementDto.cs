@@ -10,4 +10,5 @@ public record StockMovementDto(
     decimal Quantity,
     decimal BalanceAfter,
     string? Note,
+    Guid? ReferenceId,
     DateTime CreatedAt);

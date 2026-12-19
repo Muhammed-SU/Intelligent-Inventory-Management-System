@@ -28,8 +28,10 @@ public class InventoryService
 
     public async Task<StockMovementDto> ReceiveAsync(ReceiveStockRequest request, CancellationToken cancellationToken)
     {
-        var item = await GetOrCreateItemAsync(request.ProductId, request.WarehouseId, cancellationToken);
+        await EnsureProductExistsAsync(request.ProductId, cancellationToken);
+        await EnsureWarehouseExistsAsync(request.WarehouseId, cancellationToken);
 
+        var item = await GetOrCreateItemAsync(request.ProductId, request.WarehouseId, cancellationToken);
         var movement = item.AddStock(StockMovementType.Receipt, request.Quantity, request.Note);
 
         _inventoryRepository.AddMovement(movement);
@@ -45,6 +47,9 @@ public class InventoryService
             throw new InvalidRequestException("Quantity change cannot be zero.");
         }
 
+        await EnsureProductExistsAsync(request.ProductId, cancellationToken);
+        await EnsureWarehouseExistsAsync(request.WarehouseId, cancellationToken);
+
         var item = await GetOrCreateItemAsync(request.ProductId, request.WarehouseId, cancellationToken);
 
         var movement = request.QuantityChange > 0
@@ -57,21 +62,53 @@ public class InventoryService
         return ToDto(movement);
     }
 
-    private async Task<InventoryItem> GetOrCreateItemAsync(
-        Guid productId,
-        Guid warehouseId,
-        CancellationToken cancellationToken)
+    public async Task<TransferResultDto> TransferAsync(TransferStockRequest request, CancellationToken cancellationToken)
+    {
+        if (request.FromWarehouseId == request.ToWarehouseId)
+        {
+            throw new InvalidRequestException("Source and destination warehouses must be different.");
+        }
+
+        await EnsureProductExistsAsync(request.ProductId, cancellationToken);
+        await EnsureWarehouseExistsAsync(request.FromWarehouseId, cancellationToken);
+        await EnsureWarehouseExistsAsync(request.ToWarehouseId, cancellationToken);
+
+        var source = await GetOrCreateItemAsync(request.ProductId, request.FromWarehouseId, cancellationToken);
+        var destination = await GetOrCreateItemAsync(request.ProductId, request.ToWarehouseId, cancellationToken);
+
+        var transferId = Guid.CreateVersion7();
+
+        var outgoing = source.RemoveStock(StockMovementType.TransferOut, request.Quantity, request.Note, transferId);
+        var incoming = destination.AddStock(StockMovementType.TransferIn, request.Quantity, request.Note, transferId);
+
+        _inventoryRepository.AddMovement(outgoing);
+        _inventoryRepository.AddMovement(incoming);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return new TransferResultDto(transferId, ToDto(outgoing), ToDto(incoming));
+    }
+
+    private async Task EnsureProductExistsAsync(Guid productId, CancellationToken cancellationToken)
     {
         if (await _productRepository.GetByIdAsync(productId, cancellationToken) is null)
         {
             throw new InvalidRequestException($"Product '{productId}' does not exist.");
         }
+    }
 
+    private async Task EnsureWarehouseExistsAsync(Guid warehouseId, CancellationToken cancellationToken)
+    {
         if (await _warehouseRepository.GetByIdAsync(warehouseId, cancellationToken) is null)
         {
             throw new InvalidRequestException($"Warehouse '{warehouseId}' does not exist.");
         }
+    }
 
+    private async Task<InventoryItem> GetOrCreateItemAsync(
+        Guid productId,
+        Guid warehouseId,
+        CancellationToken cancellationToken)
+    {
         var item = await _inventoryRepository.GetItemAsync(productId, warehouseId, cancellationToken);
 
         if (item is null)
@@ -91,5 +128,6 @@ public class InventoryService
         movement.Quantity,
         movement.BalanceAfter,
         movement.Note,
+        movement.ReferenceId,
         movement.CreatedAt);
 }

@@ -38,7 +38,11 @@ public class InventoryItem : BaseEntity
         UpdatedAt = CreatedAt;
     }
 
-    public StockMovement AddStock(StockMovementType type, decimal quantity, string? note)
+    public StockMovement AddStock(
+        StockMovementType type,
+        decimal quantity,
+        string? note,
+        Guid? referenceId = null)
     {
         if (!type.IsInbound())
         {
@@ -50,10 +54,14 @@ public class InventoryItem : BaseEntity
         QuantityOnHand += quantity;
         UpdatedAt = DateTime.UtcNow;
 
-        return new StockMovement(ProductId, WarehouseId, type, quantity, QuantityOnHand, note);
+        return new StockMovement(ProductId, WarehouseId, type, quantity, QuantityOnHand, note, referenceId);
     }
 
-    public StockMovement RemoveStock(StockMovementType type, decimal quantity, string? note)
+    public StockMovement RemoveStock(
+        StockMovementType type,
+        decimal quantity,
+        string? note,
+        Guid? referenceId = null)
     {
         if (type.IsInbound())
         {
@@ -71,7 +79,7 @@ public class InventoryItem : BaseEntity
         QuantityOnHand -= quantity;
         UpdatedAt = DateTime.UtcNow;
 
-        return new StockMovement(ProductId, WarehouseId, type, -quantity, QuantityOnHand, note);
+        return new StockMovement(ProductId, WarehouseId, type, -quantity, QuantityOnHand, note, referenceId);
     }
 
     private static void ValidateQuantity(decimal quantity)

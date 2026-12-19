@@ -29,6 +29,7 @@ public class StockMovementConfiguration : IEntityTypeConfiguration<StockMovement
 
         // Movement history is almost always read per product, newest first.
         builder.HasIndex(m => new { m.ProductId, m.CreatedAt });
+        builder.HasIndex(m => m.ReferenceId);
 
         builder.HasOne(m => m.Product)
             .WithMany()

@@ -16,6 +16,10 @@ public class StockMovement : BaseEntity
     public decimal BalanceAfter { get; private set; }
     public string? Note { get; private set; }
 
+    // Links a movement to what caused it: both halves of a transfer share the
+    // same value; later it will point to a sales order or purchase order.
+    public Guid? ReferenceId { get; private set; }
+
     private StockMovement() { }
 
     internal StockMovement(
@@ -24,7 +28,8 @@ public class StockMovement : BaseEntity
         StockMovementType type,
         decimal quantity,
         decimal balanceAfter,
-        string? note)
+        string? note,
+        Guid? referenceId)
     {
         ProductId = productId;
         WarehouseId = warehouseId;
@@ -32,5 +37,6 @@ public class StockMovement : BaseEntity
         Quantity = quantity;
         BalanceAfter = balanceAfter;
         Note = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
+        ReferenceId = referenceId;
     }
 }
