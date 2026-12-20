@@ -1,12 +1,15 @@
 ﻿using AkilliStok.Application.Common.Exceptions;
 using AkilliStok.Application.Common.Interfaces;
 using AkilliStok.Domain.Entities;
+using AkilliStok.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
 namespace AkilliStok.Infrastructure.Persistence;
 
-public class AppDbContext : DbContext, IUnitOfWork
+public class AppDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid>, IUnitOfWork
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {

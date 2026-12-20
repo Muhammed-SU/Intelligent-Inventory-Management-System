@@ -1,3 +1,4 @@
+using AkilliStok.Infrastructure.Identity;
 using System.Text.Json.Serialization;
 using AkilliStok.Api.Infrastructure;
 using AkilliStok.Application;
@@ -20,6 +21,8 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 
 app.UseExceptionHandler();
+
+await app.Services.SeedIdentityAsync();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
