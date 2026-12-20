@@ -1,4 +1,5 @@
 ﻿using AkilliStok.Application.Common.Interfaces;
+using AkilliStok.Application.Features.Auth;
 using AkilliStok.Application.Features.Categories;
 using AkilliStok.Application.Features.Inventory;
 using AkilliStok.Application.Features.Products;
@@ -13,6 +14,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using System.Text;
 
 namespace AkilliStok.Infrastructure;
 
@@ -42,6 +44,18 @@ public static class DependencyInjection
             .AddRoles<IdentityRole<Guid>>()
             .AddEntityFrameworkStores<AppDbContext>();
 
+        services.AddOptions<JwtOptions>()
+            .Bind(configuration.GetSection(JwtOptions.SectionName))
+            .Validate(
+                options => !string.IsNullOrWhiteSpace(options.Issuer) && !string.IsNullOrWhiteSpace(options.Audience),
+                "Jwt:Issuer and Jwt:Audience must be configured.")
+            .Validate(
+                options => Encoding.UTF8.GetByteCount(options.SigningKey) >= 32,
+                "Jwt:SigningKey must be at least 32 bytes long.")
+            .ValidateOnStart();
+
+        services.AddSingleton<JwtTokenGenerator>();
+        services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<ISupplierRepository, SupplierRepository>();

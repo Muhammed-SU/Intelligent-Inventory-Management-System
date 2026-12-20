@@ -27,6 +27,7 @@ public class GlobalExceptionHandler : IExceptionHandler
             InvalidRequestException => (StatusCodes.Status400BadRequest, "Invalid request"),
             ConflictException => (StatusCodes.Status409Conflict, "Conflict"),
             DomainException => (StatusCodes.Status400BadRequest, "Business rule violation"),
+            UnauthorizedException => (StatusCodes.Status401Unauthorized, "Unauthorized"),
             _ => (StatusCodes.Status500InternalServerError, "An unexpected error occurred")
         };
 
