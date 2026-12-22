@@ -1,4 +1,6 @@
-﻿using AkilliStok.Application.Features.ProductSuppliers;
+﻿using AkilliStok.Application.Common.Security;
+using Microsoft.AspNetCore.Authorization;
+using AkilliStok.Application.Features.ProductSuppliers;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AkilliStok.Api.Controllers;
@@ -21,11 +23,12 @@ public class ProductSuppliersController : ControllerBase
         return Ok(links);
     }
 
+    [Authorize(Policy = Policies.CanManageMasterData)]
     [HttpPost]
     public async Task<ActionResult<ProductSupplierDto>> Add(
-        Guid productId,
-        AddProductSupplierRequest request,
-        CancellationToken cancellationToken)
+    Guid productId,
+    AddProductSupplierRequest request,
+    CancellationToken cancellationToken)
     {
         var link = await _productSupplierService.AddAsync(productId, request, cancellationToken);
         return CreatedAtAction(nameof(GetAll), new { productId }, link);

@@ -1,4 +1,6 @@
-﻿using AkilliStok.Application.Common.Models;
+﻿using AkilliStok.Application.Common.Security;
+using Microsoft.AspNetCore.Authorization;
+using AkilliStok.Application.Common.Models;
 using AkilliStok.Application.Features.Inventory;
 using Microsoft.AspNetCore.Mvc;
 
@@ -35,6 +37,7 @@ public class InventoryController : ControllerBase
         return Ok(movements);
     }
 
+    [Authorize(Policy = Policies.CanManageStock)]
     [HttpPost("receipts")]
     public async Task<ActionResult<StockMovementDto>> Receive(ReceiveStockRequest request, CancellationToken cancellationToken)
     {
@@ -42,6 +45,7 @@ public class InventoryController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, movement);
     }
 
+    [Authorize(Policy = Policies.CanAdjustStock)]
     [HttpPost("adjustments")]
     public async Task<ActionResult<StockMovementDto>> Adjust(AdjustStockRequest request, CancellationToken cancellationToken)
     {
@@ -49,6 +53,7 @@ public class InventoryController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, movement);
     }
 
+    [Authorize(Policy = Policies.CanManageStock)]
     [HttpPost("transfers")]
     public async Task<ActionResult<TransferResultDto>> Transfer(TransferStockRequest request, CancellationToken cancellationToken)
     {

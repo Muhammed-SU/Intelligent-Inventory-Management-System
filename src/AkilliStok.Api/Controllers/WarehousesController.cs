@@ -1,4 +1,6 @@
-﻿using AkilliStok.Application.Features.Warehouses;
+﻿using AkilliStok.Application.Common.Security;
+using Microsoft.AspNetCore.Authorization;
+using AkilliStok.Application.Features.Warehouses;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AkilliStok.Api.Controllers;
@@ -28,6 +30,7 @@ public class WarehousesController : ControllerBase
         return warehouse is null ? NotFound() : Ok(warehouse);
     }
 
+    [Authorize(Policy = Policies.CanManageMasterData)]
     [HttpPost]
     public async Task<ActionResult<WarehouseDto>> Create(CreateWarehouseRequest request, CancellationToken cancellationToken)
     {

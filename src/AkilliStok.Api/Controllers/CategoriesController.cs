@@ -1,4 +1,6 @@
-﻿using AkilliStok.Application.Features.Categories;
+﻿using AkilliStok.Application.Common.Security;
+using Microsoft.AspNetCore.Authorization;
+using AkilliStok.Application.Features.Categories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AkilliStok.Api.Controllers;
@@ -28,6 +30,7 @@ public class CategoriesController : ControllerBase
         return category is null ? NotFound() : Ok(category);
     }
 
+    [Authorize(Policy = Policies.CanManageMasterData)]
     [HttpPost]
     public async Task<ActionResult<CategoryDto>> Create(CreateCategoryRequest request, CancellationToken cancellationToken)
     {

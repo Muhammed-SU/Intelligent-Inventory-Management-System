@@ -1,4 +1,5 @@
-﻿using AkilliStok.Application.Common.Interfaces;
+﻿using AkilliStok.Application.Features.Users;
+using AkilliStok.Application.Common.Interfaces;
 using AkilliStok.Application.Features.Auth;
 using AkilliStok.Application.Features.Categories;
 using AkilliStok.Application.Features.Inventory;
@@ -56,6 +57,7 @@ public static class DependencyInjection
 
         services.AddSingleton<JwtTokenGenerator>();
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IUserService, UserService>();
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<ISupplierRepository, SupplierRepository>();

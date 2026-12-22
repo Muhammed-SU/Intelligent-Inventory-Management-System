@@ -1,4 +1,6 @@
-﻿using AkilliStok.Application.Features.Products;
+﻿using AkilliStok.Application.Common.Security;
+using Microsoft.AspNetCore.Authorization;
+using AkilliStok.Application.Features.Products;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AkilliStok.Api.Controllers;
@@ -28,6 +30,7 @@ public class ProductsController : ControllerBase
         return product is null ? NotFound() : Ok(product);
     }
 
+    [Authorize(Policy = Policies.CanManageMasterData)]
     [HttpPost]
     public async Task<ActionResult<ProductDto>> Create(CreateProductRequest request, CancellationToken cancellationToken)
     {

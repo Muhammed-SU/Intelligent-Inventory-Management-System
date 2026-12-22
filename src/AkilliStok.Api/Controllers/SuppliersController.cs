@@ -1,4 +1,6 @@
-﻿using AkilliStok.Application.Features.Suppliers;
+﻿using AkilliStok.Application.Common.Security;
+using Microsoft.AspNetCore.Authorization;
+using AkilliStok.Application.Features.Suppliers;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AkilliStok.Api.Controllers;
@@ -28,6 +30,7 @@ public class SuppliersController : ControllerBase
         return supplier is null ? NotFound() : Ok(supplier);
     }
 
+    [Authorize(Policy = Policies.CanManageMasterData)]
     [HttpPost]
     public async Task<ActionResult<SupplierDto>> Create(CreateSupplierRequest request, CancellationToken cancellationToken)
     {
